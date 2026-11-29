@@ -9,7 +9,8 @@
     ],
     "capabilities": [
       "language",
-      "embedding"
+      "embedding",
+      "decision"
     ],
     "files": false,
     "skills": false,
@@ -19,6 +20,6 @@
         "description": "API key, sent as a bearer token. Required unless `apiKey` or `apiKeyProvider` is set in settings."
       }
     ],
-    "notes": "Chat models on Baseten Model APIs or on your own dedicated deployment, plus embeddings from dedicated deployments. Set `modelURL` to target a deployment; embeddings always require a `/sync` or `/sync/v1` model URL."
+    "notes": "Chat models on Baseten Model APIs or dedicated deployments, embeddings from dedicated deployments, and System One decisions for choice, score and boolean questions with image evidence. Set modelURL to target a deployment. Embeddings require a /sync or /sync/v1 model URL."
   }
 ]

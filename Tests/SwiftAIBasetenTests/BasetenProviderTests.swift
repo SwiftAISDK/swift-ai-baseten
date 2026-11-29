@@ -4,6 +4,7 @@
 @testable import SwiftAIProviderUtilities
 @testable import SwiftAITransport
 import Foundation
+import SwiftAIOpenAICompatible
 import Testing
 
 @Test func basetenChatUsesBearerAuthAndModelAPIBase() async throws {
@@ -19,16 +20,22 @@ import Testing
     let request = try #require(await transport.requests().first)
     #expect(request.url.absoluteString == "https://inference.baseten.co/v1/chat/completions")
     #expect(request.headers["authorization"] == "Bearer baseten-key")
-    #expect(request.headers["user-agent"] == "ai-sdk-baseten/2.1.73")
+    #expect(request.headers["user-agent"] == "ai-sdk-baseten/2.1.76")
     let body = try decodeJSONBody(try #require(request.body))
     #expect(body["model"]?.stringValue == "deepseek-ai/DeepSeek-V3-0324")
 }
 
-@Test func basetenChatForwardsJSONSchemaStructuredOutputsByDefault() async throws {
+@Test(arguments: [false, true])
+func basetenChatForwardsJSONSchemaStructuredOutputsByDefault(_ dedicated: Bool) async throws {
     let transport = RecordingTransport(response: jsonResponse(
         #"{"choices":[{"message":{"content":"{\"value\":\"ok\"}"},"finish_reason":"stop"}],"usage":{"total_tokens":3}}"#
     ))
-    let provider = try AIProviders.baseten(configuration: BasetenProviderSettings(apiKey: "baseten-key", transport: transport))
+    let modelURL = dedicated ? "https://model-123.api.baseten.co/environments/production/sync/v1" : nil
+    let provider = try AIProviders.baseten(configuration: BasetenProviderSettings(
+        apiKey: "baseten-key",
+        modelURL: modelURL,
+        transport: transport
+    ))
 
     _ = try await provider.chatModel("deepseek-ai/DeepSeek-V3-0324").generate(LanguageModelRequest(
         messages: [.user("Return JSON")],
@@ -65,7 +72,7 @@ import Testing
     #expect(request.url.absoluteString == "https://custom.baseten.co/v1/chat/completions")
     #expect(request.headers["authorization"] == "Bearer baseten-key")
     #expect(request.headers["custom-header"] == "custom-value")
-    #expect(request.headers["user-agent"] == "CustomApp/1.0 ai-sdk-baseten/2.1.73")
+    #expect(request.headers["user-agent"] == "CustomApp/1.0 ai-sdk-baseten/2.1.76")
 }
 
 @Test func basetenReadsEnvironmentAPIKeyAndReportsMissingKeyLikeUpstream() async throws {
@@ -78,7 +85,7 @@ import Testing
 
         let request = try #require(await transport.requests().first)
         #expect(request.headers["authorization"] == "Bearer env-baseten-key")
-        #expect(request.headers["user-agent"] == "ai-sdk-baseten/2.1.73")
+        #expect(request.headers["user-agent"] == "ai-sdk-baseten/2.1.76")
     }
 
     _ = await withTemporaryBasetenEnvironment(["BASETEN_API_KEY": nil]) {
@@ -184,7 +191,7 @@ import Testing
     let request = try #require(await transport.requests().first)
     #expect(request.url.absoluteString == "https://model-123.api.baseten.co/environments/production/sync/v1/embeddings")
     #expect(request.headers["authorization"] == "Bearer baseten-key")
-    #expect(request.headers["user-agent"] == "ai-sdk-baseten/2.1.73")
+    #expect(request.headers["user-agent"] == "ai-sdk-baseten/2.1.76")
     #expect(request.headers["x-baseten-customer-request-id"] == nil)
     let body = try decodeJSONBody(try #require(request.body))
     #expect(body["model"]?.stringValue == "embeddings")
@@ -219,7 +226,8 @@ import Testing
     }
 }
 
-@Test func basetenChatStreamsUsageByDefaultLikeUpstream() async throws {
+@Test(arguments: [false, true])
+func basetenChatStreamsUsageByDefaultLikeUpstream(_ dedicated: Bool) async throws {
     let transport = RecordingTransport(response: sseResponse(#"""
     data: {"choices":[{"delta":{"content":"ok"}}]}
 
@@ -228,7 +236,12 @@ import Testing
     data: [DONE]
 
     """#))
-    let provider = try AIProviders.baseten(configuration: BasetenProviderSettings(apiKey: "baseten-key", transport: transport))
+    let modelURL = dedicated ? "https://model-123.api.baseten.co/environments/production/sync/v1" : nil
+    let provider = try AIProviders.baseten(configuration: BasetenProviderSettings(
+        apiKey: "baseten-key",
+        modelURL: modelURL,
+        transport: transport
+    ))
 
     for try await _ in try provider.chatModel("chat").stream(LanguageModelRequest(messages: [.user("Hi")])) {}
 
@@ -337,6 +350,29 @@ import Testing
         #expect(apiError.responseBody == "rate limit exceeded")
         #expect(apiError.isRetryable)
     }
+}
+
+@Test func basetenChatFactoriesKeepDefaultAndExplicitModels() throws {
+    let provider = try BasetenProvider(configuration: .init(apiKey: "test-api-key"))
+    let id = "deepseek-ai/DeepSeek-V3-0324"
+    let models: [any LanguageModel] = [
+        try provider.chatModel(),
+        try provider.languageModel(),
+        try provider.chatModel(id),
+        try provider.languageModel(id)
+    ]
+    #expect(models.map(\.modelID) == ["chat", "chat", id, id])
+    #expect(models.allSatisfy { $0 is OpenAICompatibleChatModel && $0.providerID == "baseten.chat" })
+}
+
+@Test func basetenEmbeddingFactoriesKeepDefaultAndExplicitModels() throws {
+    let provider = try BasetenProvider(configuration: .init(
+        apiKey: "test-api-key",
+        modelURL: "https://model-123.api.baseten.co/environments/production/sync"
+    ))
+    let models = [try provider.embeddingModel(), try provider.textEmbeddingModel(), try provider.embeddingModel("custom")]
+    #expect(models.map(\.modelID) == ["embeddings", "embeddings", "custom"])
+    #expect(models.allSatisfy { $0 is BasetenEmbeddingModel && $0.providerID == "baseten.embedding" })
 }
 
 private func withTemporaryBasetenEnvironment<T>(_ updates: [String: String?], operation: () async throws -> T) async rethrows -> T {

@@ -34,4 +34,28 @@ struct Weekly20261101CredentialsTests {
             #expect(!request.headers.values.contains(where: { $0.contains("__swift_ai_credential_") }))
         }
     }
+
+    @Test func decisionsResolveFreshCredentialsAndRejectPreAbortedCalls() async throws {
+        let sequence = WeeklyCredentialSequence()
+        let response = jsonResponse(#"{"answers":{"refund":{"type":"noul","noul":0.9}}}"#)
+        let transport = RecordingTransport(response: response)
+        let provider = try BasetenProvider(configuration: .init(apiKeyProvider: { await sequence.next() }, transport: transport))
+        let model = provider.decisionModel("decision-models/baseten-groundhog-latest")
+        let options = AIDecisionModelV4CallOptions(state: [.text("Please refund me.")], questions: ["refund": .boolean()])
+        #expect(await sequence.count == 0)
+        _ = try await model.doDecide(options)
+        _ = try await model.doDecide(options)
+
+        let controller = AIAbortController()
+        controller.abort(reason: "cancelled")
+        var aborted = options
+        aborted.abortSignal = controller.signal
+        await #expect(throws: AIAbortError.self) {
+            try await model.doDecide(aborted)
+        }
+
+        let requests = await transport.sendRequests()
+        #expect(requests.map { $0.headers["authorization"] } == ["Bearer rotating-1", "Bearer rotating-2"])
+        #expect(await sequence.count == 2)
+    }
 }

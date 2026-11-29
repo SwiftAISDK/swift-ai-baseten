@@ -10,6 +10,7 @@
       ],
       "tests": [
         "packages/baseten/src/baseten-chat-language-model.test.ts",
+        "packages/baseten/src/baseten-decision-model.test.ts",
         "packages/baseten/src/baseten-embedding-model.test.ts",
         "packages/baseten/src/baseten-provider.unit.test.ts"
       ]
@@ -17,11 +18,17 @@
   ],
   "swift": {
     "sources": [
+      "Packages/swift-ai-baseten/Sources/SwiftAIBaseten/BasetenDecisionInput.swift",
+      "Packages/swift-ai-baseten/Sources/SwiftAIBaseten/BasetenDecisionModel.swift",
+      "Packages/swift-ai-baseten/Sources/SwiftAIBaseten/BasetenDecisionResponse.swift",
       "Packages/swift-ai-baseten/Sources/SwiftAIBaseten/BasetenModels.swift",
       "Packages/swift-ai-baseten/Sources/SwiftAIBaseten/BasetenProvider.swift",
       "Packages/swift-ai-baseten/Sources/SwiftAIBaseten/BasetenRouting.swift"
     ],
     "tests": [
+      "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionRequestUpstreamTests.swift",
+      "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionResponseUpstreamTests.swift",
+      "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenEmbeddingUpstreamTests.swift",
       "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenProviderTests.swift",
       "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenUpstreamParityTests.swift",
       "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/FixtureDownloadTransport.swift",
@@ -29,7 +36,10 @@
       "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/Weekly20261101CredentialsTests.swift",
       "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/Weekly20261108JSONTests.swift"
     ],
-    "resources": []
+    "resources": [
+      "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/Fixtures/decisions-image.json",
+      "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/Fixtures/decisions.json"
+    ]
   },
   "differences": [
     {
@@ -39,6 +49,10 @@
     {
       "kind": "native-adaptation",
       "reason": "2026-11-15: reviewed @ai-sdk/baseten 2.1.70 -> 2.1.71 with integrity-verified archives and exact matching-release tests. Source, declarations, changed scenarios and explicit remaining gaps are recorded in Docs/WeeklyUpstreamAudit20261115.json; no full-package or paid/live-service parity claim."
+    },
+    {
+      "kind": "native-adaptation",
+      "reason": "System One Decision V4 uses Swift transport and typed API errors. Porting/upstream-tests.json pins the matching release and case coverage. JavaScript workflow symbols and the optional Node native embedding addon are outside the Swift package."
     }
   ],
   "reviewNote": "2026-11-08: published @ai-sdk/baseten 2.1.60..2.1.65 source, declarations and matching-release tests reviewed independently. Serverless DeepSeek V4 Pro JSON with reasoning uses prompt instructions; explicit reasoning none preserves server formatting. Delta review is not a claim of whole-provider parity; existing documented gaps remain. 2026-11-14: each changed published source/declaration and exact-release test delta is reviewed separately in Docs/WeeklyUpstreamAudit20261114.json; native catalog policies retained where equivalent, headers synchronized and TogetherAI schema routing extended. Existing gaps remain."

@@ -19,6 +19,8 @@ struct BasetenUpstreamParityTests {
         modelID: String = "deepseek-ai/DeepSeek-V4-Pro-0813",
         modelURL: String? = nil,
         responseFormat: AIResponseFormat? = nil,
+        reasoning: String? = "high",
+        providerOptions: [String: JSONValue] = [:],
         stream: Bool
     ) async throws -> (body: JSONValue, warnings: [AIWarning]) {
         let response = stream
@@ -30,7 +32,8 @@ struct BasetenUpstreamParityTests {
         let request = LanguageModelRequest(
             messages: [.system("You are a helpful assistant."), .user("Reply with PONG.")],
             responseFormat: responseFormat ?? .json(schema: schema),
-            reasoning: "high"
+            reasoning: reasoning,
+            providerOptions: providerOptions
         )
         var warnings: [AIWarning] = []
         if stream {
@@ -51,10 +54,52 @@ struct BasetenUpstreamParityTests {
         #expect(body["reasoning_effort"] == "high")
         let instruction = try #require(body["messages"]?[0]?["content"]?.stringValue)
         #expect(body["messages"]?[0]?["role"] == "system")
-        #expect(instruction.contains("\"answer\""))
+        let schemaText = try #require(canonicalJSONText(schema))
+        #expect(instruction.contains(schemaText))
         #expect(body["messages"]?[1] == ["role": "system", "content": "You are a helpful assistant."])
         #expect(body["messages"]?[2] == ["role": "user", "content": "Reply with PONG."])
         #expect(warnings.contains { $0.type == "compatibility" && $0.feature == "responseFormat" && ($0.message ?? "").contains("injected into the system message") })
+    }
+
+    @Test(arguments: [false, true])
+    func omitsJSONModeWithoutSchemaWhenReasoningUsesItsDefault(_ stream: Bool) async throws {
+        let (body, _) = try await call(responseFormat: .json(), reasoning: nil, stream: stream)
+        #expect(body["response_format"] == nil)
+        #expect(body["reasoning_effort"] == nil)
+        #expect(body["messages"]?[0] == ["role": "system", "content": "You MUST answer with JSON."])
+    }
+
+    enum DisabledReasoning: CaseIterable {
+        case portable, providerOption, rawProviderOption
+
+        var reasoning: String? {
+            switch self {
+            case .portable: "none"
+            case .providerOption: "high"
+            case .rawProviderOption: nil
+            }
+        }
+
+        var providerOptions: [String: JSONValue] {
+            switch self {
+            case .portable: [:]
+            case .providerOption: ["baseten": ["reasoningEffort": "none"]]
+            case .rawProviderOption: ["baseten": ["reasoning_effort": "none"]]
+            }
+        }
+    }
+
+    @Test(arguments: [false, true], DisabledReasoning.allCases)
+    func retainsJSONSchemaWhenReasoningIsDisabled(_ stream: Bool, _ setting: DisabledReasoning) async throws {
+        let (body, warnings) = try await call(
+            reasoning: setting.reasoning,
+            providerOptions: setting.providerOptions,
+            stream: stream
+        )
+        #expect(body["response_format"]?["type"] == "json_schema")
+        #expect(body["reasoning_effort"] == "none")
+        #expect(body["messages"]?.arrayValue?.count == 2)
+        #expect(warnings.isEmpty)
     }
 
     @Test(arguments: [false, true])

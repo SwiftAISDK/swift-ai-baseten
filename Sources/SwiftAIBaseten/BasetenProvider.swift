@@ -29,9 +29,9 @@ public struct BasetenProviderSettings: Sendable {
     }
 }
 
-public final class BasetenProvider: AIProvider, Sendable {
+public final class BasetenProvider: AIProvider, AIDecisionProvider, Sendable {
     public let providerID = "baseten"
-    public let supportedCapabilities: Set<ModelCapability> = [.language, .embedding]
+    public let supportedCapabilities: Set<ModelCapability> = [.language, .embedding, .decision]
     private let queryParams: [String: String]
     private let config: BasetenModelConfiguration
 
@@ -50,7 +50,7 @@ public final class BasetenProvider: AIProvider, Sendable {
         }
         var headers = normalizeHeaders(configuration.headers)
         headers["authorization"] = headers["authorization"] ?? "Bearer \(key)"
-        headers = withUserAgentSuffix(headers, "ai-sdk-baseten/2.1.73")
+        headers = withUserAgentSuffix(headers, "ai-sdk-baseten/2.1.76")
         let baseURL = withoutTrailingSlash(configuration.baseURL ?? "https://inference.baseten.co/v1")
         let http = AIProviderHTTPClient(providerID: "baseten", headers: headers, transport: configuration.transport,
             url: { _, path in try providerURL("\(baseURL)\(path)", queryParams: configuration.queryParams) })
@@ -70,6 +70,11 @@ public final class BasetenProvider: AIProvider, Sendable {
         let queryParams = self.queryParams
         embeddingConfig.http.url = { _, path in try providerURL("\(baseURL)\(path)", queryParams: queryParams) }
         return BasetenEmbeddingModel(modelID: modelID, config: embeddingConfig)
+    }
+
+    /// Uses the Model APIs System One endpoint, independent of any dedicated deployment.
+    public func decisionModel(_ modelID: BasetenDecisionModelID) -> any AIDecisionModelV4 {
+        DecisionBasetenModel(modelID: modelID, http: config.withProviderID("baseten.decision").http)
     }
 
     public func imageModel(_ modelID: String) throws -> any ImageModel {
