@@ -23,7 +23,8 @@
       "Packages/swift-ai-baseten/Sources/SwiftAIBaseten/BasetenDecisionResponse.swift",
       "Packages/swift-ai-baseten/Sources/SwiftAIBaseten/BasetenModels.swift",
       "Packages/swift-ai-baseten/Sources/SwiftAIBaseten/BasetenProvider.swift",
-      "Packages/swift-ai-baseten/Sources/SwiftAIBaseten/BasetenRouting.swift"
+      "Packages/swift-ai-baseten/Sources/SwiftAIBaseten/BasetenRouting.swift",
+      "Packages/swift-ai-baseten/Sources/SwiftAIBaseten/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionRequestUpstreamTests.swift",

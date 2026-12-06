@@ -3,13 +3,13 @@
   "packages": [
     {
       "name": "@ai-sdk/baseten",
-      "reviewedVersion": "2.1.76",
+      "reviewedVersion": "2.1.81",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.baseten`, `OpenAICompatibleProvider`, `BasetenProviderTests.swift`; 2026-11-29 delta: Docs/Archive/WeeklyUpstreamAudit20261129.json",
+      "evidence": "`AIProviders.baseten`, `OpenAICompatibleProvider`, `BasetenProviderTests.swift`; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-mfV6GVgLCg73+zopm3CLdBGWyqXci1JopxXHwmo59SioAdnwhZTMnphks+25ThUyGoPVpubZ3I0qqFXxa7vdSw==",
-      "sourceRef": "npm:@ai-sdk/baseten@2.1.76",
-      "testRef": "0411a13df36b20bf6c67c82c1056e99d0e48257b",
+      "archiveIntegrity": "sha512-D1JeizaQ6eyZDvd0zq5B32UmVpoN6ayUG1uNYJ2ArsHMr0ehVT1v7QLopNP8Xx4V+yl+RKhMrWCA3S4AuSc5eg==",
+      "sourceRef": "npm:@ai-sdk/baseten@2.1.81",
+      "testRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
@@ -17,7 +17,7 @@
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "2026-11-29 examined published source, wire and declaration changes against the exact release test files. See Docs/Archive/WeeklyUpstreamAudit20261129.json for translated cases, unchanged coverage and limits."
+      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
     }
   ]
 }

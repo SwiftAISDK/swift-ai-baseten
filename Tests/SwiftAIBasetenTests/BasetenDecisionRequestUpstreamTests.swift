@@ -26,7 +26,7 @@ struct BasetenDecisionRequestUpstreamTests {
         #expect(request.headers["content-type"] == "application/json")
         #expect(request.headers["x-provider"] == "custom")
         #expect(request.headers["shared"] == "call")
-        #expect(request.headers["user-agent"]?.contains("ai-sdk-baseten/2.1.76") == true)
+        #expect(request.headers["user-agent"]?.contains("ai-sdk-baseten/2.1.81") == true)
         let expectedQuestions: JSONValue = [
             "team": [
                 "type": "choice",

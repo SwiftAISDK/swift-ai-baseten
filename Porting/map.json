@@ -23,7 +23,8 @@
       "Sources/SwiftAIBaseten/BasetenDecisionResponse.swift",
       "Sources/SwiftAIBaseten/BasetenModels.swift",
       "Sources/SwiftAIBaseten/BasetenProvider.swift",
-      "Sources/SwiftAIBaseten/BasetenRouting.swift"
+      "Sources/SwiftAIBaseten/BasetenRouting.swift",
+      "Sources/SwiftAIBaseten/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Tests/SwiftAIBasetenTests/BasetenDecisionRequestUpstreamTests.swift",
