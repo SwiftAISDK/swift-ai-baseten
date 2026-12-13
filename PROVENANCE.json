@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-baseten",
-  "version": "1.4.0",
-  "releaseID": "weekly-upstream-20261206",
+  "version": "1.4.1",
+  "releaseID": "weekly-upstream-20261213",
   "source": {
-    "commit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
-    "baseCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+    "commit": "3952c6803df060bf4bbf729b0908717f1228a11b",
+    "baseCommit": "3952c6803df060bf4bbf729b0908717f1228a11b",
     "workingTree": false,
-    "inputsSHA256": "88a3578f186faee06c0e0a35568011f2f5dc3dace80922669b8772a51934a37a"
+    "inputsSHA256": "f7b6b85f01b82b790b836c46ecfdfcb546ac740f0ac3cef007baba4143dfd606"
   },
   "dependencies": [
     {
@@ -21,22 +21,22 @@
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261206",
-      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/baseten 2.1.81.",
-      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0, swift-ai-openai-compatible 1.2.0 to 1.4.0."
+      "id": "weekly-upstream-20261213",
+      "notes": "Refresh the @ai-sdk/baseten request identity to 2.1.86.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-baseten",
   "upstream": [
     {
       "name": "@ai-sdk/baseten",
-      "reviewedVersion": "2.1.81",
+      "reviewedVersion": "2.1.86",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.baseten`, `OpenAICompatibleProvider`, `BasetenProviderTests.swift`; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
+      "evidence": "`AIProviders.baseten`, `OpenAICompatibleProvider`, `BasetenProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-D1JeizaQ6eyZDvd0zq5B32UmVpoN6ayUG1uNYJ2ArsHMr0ehVT1v7QLopNP8Xx4V+yl+RKhMrWCA3S4AuSc5eg==",
-      "sourceRef": "npm:@ai-sdk/baseten@2.1.81",
-      "testRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
+      "archiveIntegrity": "sha512-G1HlWWUopOx4gN3Rjdat3VNUPK5gNZnxcP2XKfytsf30p3oNj6P476lzAo2cZf1nQp+m+ZdWfZJt9/29qdN/LA==",
+      "sourceRef": "npm:@ai-sdk/baseten@2.1.86",
+      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
@@ -44,7 +44,7 @@
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
+      "contractReview": "Tree-shakeable Zod imports and type inference preserve the provider schemas and wire behavior. Refresh the @ai-sdk/baseten request identity to 2.1.86."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -87,7 +87,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-baseten/Sources/SwiftAIBaseten/BasetenProvider.swift",
-      "sha256": "4e76db102eac676321228fd7ab5b1410869ce225b4ccc4eb8afba730f15320ee"
+      "sha256": "05360147111a3c31a45e48ac3ccea93645c354f15f326a89f936481d22cc0a89"
     },
     {
       "canonicalPath": "Packages/swift-ai-baseten/Sources/SwiftAIBaseten/BasetenRouting.swift",
@@ -95,11 +95,11 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-baseten/Sources/SwiftAIBaseten/PublishedModelCapabilities.swift",
-      "sha256": "3bb1755b5fa09359eb6baff3e03d0a58d9ddd3c83df2ffc2165bbc26825146a7"
+      "sha256": "85b2b9cc471e1f006c1e187ffadc60b29a67ba2b518570c4bccbf015f8b76bb2"
     },
     {
       "canonicalPath": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionRequestUpstreamTests.swift",
-      "sha256": "2f611b0b4fd47411720186cbf9d363c31a7757582f437fa06e3d8f3b677f550f"
+      "sha256": "ff2a69e225657855667bc5f8e1b414fd9517e4c7d31b71aa1f737c4a6e06880c"
     },
     {
       "canonicalPath": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionResponseUpstreamTests.swift",
@@ -111,7 +111,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenProviderTests.swift",
-      "sha256": "8550e22220436b161541b6a806d4f685a441f0bfe0514a63f1f8dd1f729b3e76"
+      "sha256": "a8f1ebf3f2ab87a589f280eb4a959b7761ddba8f7156e51d30ff41a1b23eb116"
     },
     {
       "canonicalPath": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenUpstreamParityTests.swift",

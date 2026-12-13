@@ -3,13 +3,13 @@
   "packages": [
     {
       "name": "@ai-sdk/baseten",
-      "reviewedVersion": "2.1.81",
+      "reviewedVersion": "2.1.86",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.baseten`, `OpenAICompatibleProvider`, `BasetenProviderTests.swift`; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
+      "evidence": "`AIProviders.baseten`, `OpenAICompatibleProvider`, `BasetenProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-D1JeizaQ6eyZDvd0zq5B32UmVpoN6ayUG1uNYJ2ArsHMr0ehVT1v7QLopNP8Xx4V+yl+RKhMrWCA3S4AuSc5eg==",
-      "sourceRef": "npm:@ai-sdk/baseten@2.1.81",
-      "testRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
+      "archiveIntegrity": "sha512-G1HlWWUopOx4gN3Rjdat3VNUPK5gNZnxcP2XKfytsf30p3oNj6P476lzAo2cZf1nQp+m+ZdWfZJt9/29qdN/LA==",
+      "sourceRef": "npm:@ai-sdk/baseten@2.1.86",
+      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
@@ -17,7 +17,7 @@
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
+      "contractReview": "Tree-shakeable Zod imports and type inference preserve the provider schemas and wire behavior. Refresh the @ai-sdk/baseten request identity to 2.1.86."
     }
   ]
 }

@@ -5,7 +5,7 @@ public func basetenModelCapabilities(_ modelID: String) -> AIModelCapabilityDesc
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/baseten@2.1.81 published model capability lookup.
+// Source: @ai-sdk/baseten@2.1.86 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "baseten",
     groupsJSON: #"""
