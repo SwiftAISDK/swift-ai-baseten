@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.1
+## 1.4.2
 
-- Refresh the @ai-sdk/baseten request identity to 2.1.86.
-  Compatibility: The version in the provider User-Agent changes. The request body and public API are unchanged.
+- Refresh @ai-sdk/baseten request identification.
+  Compatibility: Retain the existing Swift model interfaces. Requires SwiftAI core 2.0.0.
